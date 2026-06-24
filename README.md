@@ -28,10 +28,11 @@ Capa encargada del almacenamiento en caché de alto rendimiento para optimizar l
 
 - **Instalación:** Se instaló el servidor de Redis (`redis-server`).
 - **Configuración de Seguridad:** Se configuró el archivo `/etc/redis/redis.conf` para habilitar la autenticación mediante contraseña requerida:
-
 ```text
 requirepass <colocar_contrasenia>
 ```
+- **Modificacion del archivo redis.conf:** Se buscó la siguiente linea en el directorio **/etc/redis/redis.conf** y se aplicó el siguiente cambio: **bind: 0.0.0.0 -::1**.  
+  En el archivo original que se genera cuando se instala redis, se debe buscar una linea que sea similar a la mencionada anteriormente, y quitar el signo **#**.
 
 - **Acceso de Red:** Se configuró para escuchar peticiones en la red interna, permitiendo que la VM2 (Backend) se conecte de forma remota a la IP `10.0.2.15:6379`.
 
