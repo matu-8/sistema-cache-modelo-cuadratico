@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora del Modelo Cuadrático</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #resultado-container {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 5px solid #28a745;
+            background-color: #f8f9fa;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Resolución de Ecuación Cuadrática</h2>
+    <p>Función del modelo: <strong>y = 2x² + 5x + 3</strong></p>
+
+    <div class="form-group">
+        <label for="valorX">Ingresa el valor de X:</label>
+        <input type="number" id="valorX" placeholder="Ej: 4" step="any">
+    </div>
+    
+    <button id="btnCalcular">Consultar al Servidor</button>
+
+    <div id="resultado-container">
+        <p><strong>Resultado (Y):</strong> <span id="resultadoY"></span></p>
+        <p><strong>Origen de la respuesta:</strong> <span id="fuenteDato"></span></p>
+        <p><small id="metodoDato" style="color: #6c757d;"></small></p>
+    </div>
+
+    <script type="module">
+         const BACKEND_URL = 'http://localhost:3454/calcular';
+
+        document.getElementById('btnCalcular').addEventListener('click', async () => {
+            const xValue = document.getElementById('valorX').value;
+            const container = document.getElementById('resultado-container');
+
+            if (!xValue) {
+                alert('Por favor, ingresa un número.');
+                return;
+            }
+
+            try {
+                // Hacemos la consulta asíncrona al backend pasando la X por Query Params
+                const response = await fetch(`${BACKEND_URL}?x=${xValue}`);
+                
+                if (!response.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+                const data = await response.json();
+
+                // Pintamos los datos que devuelve tu servidor Node.js
+                document.getElementById('resultadoY').textContent = data.y;
+                document.getElementById('fuenteDato').textContent = data.fuente;
+                document.getElementById('metodoDato').textContent = data.mensaje || data.metodo;
+                
+                // Mostramos el contenedor de resultados
+                container.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error al conectar con el backend:', error);
+                alert('No se pudo conectar con el backend. Verifica la IP y que el servidor esté corriendo.');
+            }
+        });
+    </script>
+</body>
+</html>
